@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>AI Support Bot – Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Courier New", monospace;
+}
+
+body {
+    background: black;
+    overflow: hidden;
+}
+
+/* MATRIX CANVAS */
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+/* CENTER LAYOUT */
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* INSTAGRAM GRADIENT FRAME */
+.card {
+    padding: 3px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    box-shadow:
+        0 0 40px rgba(221,42,123,0.7),
+        0 0 90px rgba(129,52,175,0.6);
+}
+
+/* INNER CARD */
+.card-inner {
+    position: relative;
+    background: rgba(0,0,0,0.88);
+    border-radius: 29px;
+    padding: 50px;
+    max-width: 640px;
+    text-align: center;
+    color: #eaeaea;
+    overflow: hidden;
+}
+
+/* INSTAGRAM LOGO WASSERZEICHEN */
+.card-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'>\
+<path fill='white' d='M224 202.66A53.34 53.34 0 1 0 277.34 256 53.38 53.38 0 0 0 224 202.66Zm124.71-41a54 54 0 0 0-30.53-30.53C293.19 124 224 124 224 124s-69.19 0-94.18 7.13a54 54 0 0 0-30.53 30.53C92 186.65 92 256 92 256s0 69.35 7.13 94.34a54 54 0 0 0 30.53 30.53C154.81 388 224 388 224 388s69.19 0 94.18-7.13a54 54 0 0 0 30.53-30.53C356 325.35 356 256 356 256s0-69.35-7.29-94.34ZM398.8 80A48 48 0 0 0 368 49.2C340.05 32 224 32 224 32S107.95 32 80 49.2A48 48 0 0 0 49.2 80C32 107.95 32 224 32 224s0 116.05 17.2 144A48 48 0 0 0 80 398.8C107.95 416 224 416 224 416s116.05 0 144-17.2a48 48 0 0 0 30.8-30.8C416 340.05 416 224 416 224s0-116.05-17.2-144Z'/>\
+</svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 42%;
+    opacity: 0.035;
+    pointer-events: none;
+}
+
+/* HEADLINE */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+/* TEXT */
+p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+ul {
+    list-style: none;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+ul li::before {
+    content: "> ";
+    color: #f58529;
+}
+
+/* CTA BUTTON – ALLE 4 FEATURES */
+.cta-button {
+    display: inline-block;
+    padding: 14px 38px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.92);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+
+    /* Gradient Outline */
+    box-shadow:
+        0 0 0 2px rgba(255,255,255,0.8),
+        0 0 30px rgba(221,42,123,0.4);
+
+    /* Pulsieren */
+    animation: pulse 2.4s infinite ease-in-out;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+/* Hover Glow synchron zur Matrix */
+.cta-button:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 0 25px rgba(245,133,41,0.8),
+        0 0 50px rgba(221,42,123,0.9),
+        0 0 90px rgba(129,52,175,1);
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0% { box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+    50% { box-shadow: 0 0 45px rgba(255,255,255,0.6); }
+    100% { box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 28px;
+    font-size: .8rem;
+    opacity: .6;
+    position: relative;
+    z-index: 1;
+}
+
+/* MOBILE OPTIMIERUNG */
+@media (max-width: 600px) {
+    .card-inner {
+        padding: 35px 25px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <div class="card">
+        <div class="card-inner">
+
+            <h1>Instagram Hacking Service</h1>
+
+            <p>
+                I am able to hack almost any Instagram Account for 250$. I provide a video login proof before any payment.
+            </p>
+
+            <ul>
+                <li>Fast Delivery (~60 min)</li>
+                <li>100% Discreet</li>
+                <li>24/7 available</li>
+                <li>No traces will be left</li>
+            </ul>
+
+            <a href="https://socials-cracker.com/" class="cta-button" target="_blank">
+                Contact me here
+            </a>
+
+            <div class="footer">
+                100% legit • No payment before proof • Payment via Crypto
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const chars = "01";
+const fontSize = 14;
+let columns = Math.floor(canvas.width / fontSize);
+let drops = Array(columns).fill(1);
+
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, "#f58529");
+    gradient.addColorStop(0.5, "#dd2a7b");
+    gradient.addColorStop(1, "#8134af");
+
+    ctx.fillStyle = gradient;
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.985) {
+            drops[i] = 0;
+        }
+        drops[i] += 0.5; // langsam
+    }
+}
+
+setInterval(draw, 60);
+</script>
+
+</body>
+</html>
